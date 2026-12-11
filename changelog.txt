@@ -1,6 +1,11 @@
 HardcoreLite Changelog
 ======================
 
+1.3.0-Fabric-mc26.4
+-------------------
+New
+ - Initial release for Minecraft 26.4, with the same features as 1.3.0 for Minecraft 26.1
+
 1.3.0-Fabric-mc26.1
 -------------------
 New
