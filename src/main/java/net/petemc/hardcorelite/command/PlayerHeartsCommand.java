@@ -1,9 +1,10 @@
 package net.petemc.hardcorelite.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -28,7 +29,7 @@ public class PlayerHeartsCommand {
      */
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection commandSelection) {
         dispatcher.register(Commands.literal("playerhearts")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("get")
                         .executes(context -> getPlayerHearts(context.getSource(), List.of(context.getSource().getPlayerOrException())))
                         .then(Commands.argument("targets", EntityArgument.players())
@@ -41,10 +42,10 @@ public class PlayerHeartsCommand {
 
     // Shared by "set" and the short form
     private static RequiredArgumentBuilder<CommandSourceStack, Integer> setArguments() {
-        return Commands.argument("numberHearts", IntegerArgumentType.integer(1))
-                .executes(context -> setPlayerHearts(context.getSource(), IntegerArgumentType.getInteger(context, "numberHearts"), List.of(context.getSource().getPlayerOrException())))
+        return Commands.argument("numberHearts", IntegerArgument.integer(1))
+                .executes(context -> setPlayerHearts(context.getSource(), IntegerArgument.getInteger(context, "numberHearts"), List.of(context.getSource().getPlayerOrException())))
                 .then(Commands.argument("targets", EntityArgument.players())
-                        .executes(context -> setPlayerHearts(context.getSource(), IntegerArgumentType.getInteger(context, "numberHearts"), EntityArgument.getPlayers(context, "targets"))));
+                        .executes(context -> setPlayerHearts(context.getSource(), IntegerArgument.getInteger(context, "numberHearts"), EntityArgument.getPlayers(context, "targets"))));
     }
 
     // Returns the number of players whose hearts were changed (0 = failure)
